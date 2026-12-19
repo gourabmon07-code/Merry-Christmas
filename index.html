@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3b0715">
+  <meta name="description" content="A luxury red and gold animated Christmas greeting card.">
+  <title>Merry Christmas!</title>
+  <style>
+    :root {
+      --red: #5a0b20;
+      --deep-red: #260510;
+      --wine: #781b32;
+      --gold: #f4d27b;
+      --bright-gold: #ffe7a3;
+      --cream: #fff5df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 18px 14px;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 12%, #7a2438 0%, transparent 38%),
+        radial-gradient(ellipse at 15% 90%, #4c1021 0%, transparent 35%),
+        linear-gradient(145deg, #18030b, #390817 55%, #100208);
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: #fff9e9;
+      opacity: .82;
+      text-shadow: 0 0 8px #fff;
+      animation: fall linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(360deg); }
+    }
+
+    .wrap {
+      width: min(100%, 460px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      min-height: min(650px, calc(100svh - 100px));
+      min-height: min(650px, calc(100vh - 100px));
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 24px 28px;
+      text-align: center;
+      border: 5px double var(--gold);
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 50% 35%, #9b3046 0%, transparent 38%),
+        radial-gradient(circle at 8% 5%, #a53b4c 0%, transparent 28%),
+        radial-gradient(circle at 95% 95%, #8c1c35 0%, transparent 34%),
+        linear-gradient(145deg, #76172e 0%, #4b0b20 58%, #310716 100%);
+      box-shadow:
+        0 25px 75px #0009,
+        0 0 0 8px #d5ad5a18,
+        inset 0 0 45px #16020a99,
+        inset 0 0 0 2px #ffe7a344;
+    }
+
+    .card::before,
+    .card::after {
+      content: "✦";
+      position: absolute;
+      z-index: -1;
+      color: var(--bright-gold);
+      opacity: .72;
+      text-shadow: 0 0 14px #ffdf8b;
+    }
+    .card::before { top: 29%; left: 8%; font-size: 23px; }
+    .card::after { bottom: 24%; right: 9%; font-size: 28px; }
+
+    .ornament {
+      position: absolute;
+      color: #f6d98f;
+      opacity: .55;
+      font-size: 20px;
+    }
+    .ornament.one { top: 19%; right: 12%; }
+    .ornament.two { bottom: 17%; left: 12%; }
+
+    .lights {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-around;
+      width: 100%;
+      padding: 0 2px 15px;
+      border-top: 2px solid #d5ad5a;
+      filter: drop-shadow(0 2px 5px #ffd97866);
+    }
+
+    .bulb {
+      width: 12px;
+      height: 17px;
+      flex: 0 0 12px;
+      margin-top: -2px;
+      border-radius: 4px 4px 8px 8px;
+      background: #ffe7a3;
+      box-shadow: 0 0 8px #ffe7a3, 0 0 17px #f4d27b;
+      animation: twinkle 1.45s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(2n) { animation-delay: .35s; }
+    .bulb:nth-child(3n) { animation-delay: .7s; }
+    .bulb:nth-child(4n) { animation-delay: 1s; }
+
+    @keyframes twinkle {
+      from { opacity: .48; filter: brightness(.75); transform: scale(.92); }
+      to { opacity: 1; filter: brightness(1.55); transform: scale(1.08); }
+    }
+
+    .content { width: 100%; padding: 0 2px; }
+
+    .eyebrow {
+      margin-top: 7px;
+      color: #f8dfaa;
+      font: bold 11px/1.5 Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+
+    .divider {
+      width: 110px;
+      height: 1px;
+      margin: 17px auto 15px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--cream);
+      font-size: clamp(30px, 8vw, 43px);
+      line-height: 1.12;
+      font-weight: normal;
+      text-shadow: 0 3px 12px #21030b99;
+    }
+
+    .name {
+      max-width: 100%;
+      color: var(--bright-gold);
+      font-size: clamp(39px, 10vw, 58px);
+      line-height: 1.08;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      text-shadow: 0 2px 0 #8c4b1d, 0 0 18px #ffd97855;
+    }
+
+    .message {
+      max-width: 330px;
+      margin: 22px auto 16px;
+      color: #fff2d8;
+      font-size: clamp(16px, 4.4vw, 21px);
+      line-height: 1.55;
+    }
+
+    .santa {
+      margin: 8px 0 0;
+      font-size: 61px;
+      line-height: 1.2;
+      filter: drop-shadow(0 5px 5px #21030b99);
+      animation: float 2.8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #f8dfaa;
+      font: bold 11px/1.5 Arial, sans-serif;
+      letter-spacing: 3px;
+    }
+
+    .footer span {
+      display: block;
+      margin-top: 7px;
+      color: var(--bright-gold);
+      font: bold 19px Georgia, serif;
+      letter-spacing: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .replay {
+      display: block;
+      margin: 18px auto 0;
+      padding: 12px 23px;
+      border: 1px solid #ffe4a0;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ffe6a0, #d8a94f);
+      color: #3a0917;
+      font: bold 14px Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8d5d27, 0 8px 22px #0005;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .replay:hover { filter: brightness(1.08); }
+    .replay:active { transform: translateY(3px); box-shadow: 0 1px 0 #8d5d27; }
+    .replay:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+    .hint {
+      margin: 12px 0 0;
+      color: #f5e8d3;
+      opacity: .82;
+      text-align: center;
+      font: 12px Arial, sans-serif;
+    }
+
+    @media (max-height: 700px) {
+      body { padding-top: 10px; padding-bottom: 10px; }
+      .card { min-height: 540px; padding-top: 22px; padding-bottom: 20px; }
+      .message { margin-top: 14px; margin-bottom: 10px; }
+      .santa { font-size: 52px; }
+      .footer { margin-top: 12px; }
+    }
+
+    @media (max-width: 360px) {
+      .card { padding-left: 17px; padding-right: 17px; }
+      .eyebrow { letter-spacing: 3px; }
+      .bulb { width: 10px; flex-basis: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Animated Christmas greeting card">
+      <span class="ornament one" aria-hidden="true">✧</span>
+      <span class="ornament two" aria-hidden="true">✧</span>
+
+      <div class="lights" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <div class="content">
+        <div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+        <div class="divider" aria-hidden="true"></div>
+        <h1>Merry Christmas,</h1>
+        <div class="name" id="toName">Emma</div>
+        <p class="message" id="message">Have a magical Christmas filled with love, laughter and joy!</p>
+        <div class="santa" aria-hidden="true">🎅</div>
+      </div>
+
+      <div class="footer">
+        WITH LOVE
+        <span id="fromName">JAKE</span>
+      </div>
+    </section>
+
+    <button class="replay" type="button" id="replay">↻ Replay snowfall</button>
+    <p class="hint">A little greeting made just for you ✨</p>
+  </main>
+
+  <script>
+    // Personalize the card with URL parameters:
+    // ?to=Emma&msg=Happy%20Christmas&from=Jake
+    const params = new URLSearchParams(window.location.search);
+
+    function safeText(value, fallback, maxLength) {
+      const cleaned = (value || "").replace(/[<>]/g, "").trim().slice(0, maxLength);
+      return cleaned || fallback;
+    }
+
+    const recipient = safeText(params.get("to"), "Emma", 48);
+    const message = safeText(
+      params.get("msg"),
+      "Have a magical Christmas filled with love, laughter and joy!",
+      180
+    );
+    const sender = safeText(params.get("from"), "Jake", 48);
+
+    document.getElementById("toName").textContent = recipient;
+    document.getElementById("message").textContent = message;
+    document.getElementById("fromName").textContent = sender.toUpperCase();
+
+    const snow = document.getElementById("snow");
+
+    function makeSnow() {
+      snow.replaceChildren();
+
+      for (let i = 0; i < 46; i++) {
+        const flake = document.createElement("span");
+        flake.className = "flake";
+        flake.textContent = Math.random() > 0.45 ? "❄" : "•";
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = (8 + Math.random() * 13) + "px";
+        flake.style.animationDuration = (7 + Math.random() * 10) + "s";
+        flake.style.animationDelay = (-Math.random() * 15) + "s";
+        flake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+        snow.appendChild(flake);
+      }
+    }
+
+    makeSnow();
+    document.getElementById("replay").addEventListener("click", makeSnow);
+  </script>
+</body>
+</html>
